@@ -1,9 +1,12 @@
-# MixGo CE 格力空调遥控器
+# MixGo CE 红外遥控
 
-用 [Mixly](https://mixly.qq.com/)（米思齐）工程 + MixGo CE 板子遥控格力空调的完整方案：
+用 [Mixly](https://mixly.qq.com/)（米思齐）工程 + MixGo CE 板子做红外遥控的完整方案：
 红外协议实现、Mixly 工程文件生成器、以及一套能复现的验证脚本。
 
-> 当前版本：**v3.0.0**（见 [`releases/v3.0.0/`](releases/v3.0.0/)）
+> **当前实现：格力空调遥控 v3.0.0**（见 [`releases/v3.0.0/`](releases/v3.0.0/)）
+>
+> 本仓库定位是**通用框架**：协议内核、Mixly 工程生成器、验证流水线都是可复用的，
+> 后续版本会加入其它品牌/协议/板型。
 
 ## 快速开始
 
@@ -46,8 +49,8 @@
 ## 从源码构建 & 验证
 
 ```bash
-git clone https://github.com/Aaron-Fong/mixgo-ce-gree-ac.git
-cd mixgo-ce-gree-ac
+git clone https://github.com/Aaron-Fong/mixgo-ce-ir-remote.git
+cd mixgo-ce-ir-remote
 bash ci/build-mix.sh
 ```
 
@@ -95,6 +98,8 @@ bash ci/build-mix.sh
   发布说明写在 `ci/release-notes/<tag>.md`。
 * 协议内核只有一份（`tools/gree_engine.py`），`.mix` 由它生成——
   改协议只改内核，然后跑 `ci/build-mix.sh` 重新生成并验证。
+* **后续版本可以往里加东西**：新的品牌/协议（比如美的、海尔）、新的板型、
+  新的功能键，都在这个仓库里按版本号演进，不要另起仓库。
 
 ## 已知限制
 
@@ -112,7 +117,7 @@ bash ci/build-mix.sh
    （电池、IO39 发射管、IO38 接收头被遮挡），与协议无关。
 2. **长按 A4 学习原遥控器** —— 把原遥控器对准接收头按任意键，串口会打印识别结果。
    识别成"YAP0F 16字节帧"说明协议 0 就对；识别成"格力 8字节帧"就切到协议 1/2；
-   都不认识就把打印的脉冲序列发到 [Issues](https://github.com/Aaron-Fong/mixgo-ce-gree-ac/issues)。
+   都不认识就把打印的脉冲序列发到 [Issues](https://github.com/Aaron-Fong/mixgo-ce-ir-remote/issues)。
 3. **长按 B2 逐个协议试**。
 
 更详细的说明见 [`releases/v3.0.0/使用说明.md`](releases/v3.0.0/使用说明.md)。
