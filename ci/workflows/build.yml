@@ -1,0 +1,33 @@
+name: build-and-verify
+
+# 这份文件是 .github/workflows/build.yml 的副本。
+# GitHub App 没有 workflows 权限, 无法直接写进 .github/workflows/,
+# 请在网页上把本文件拖到 .github/workflows/build.yml(或手动新建同名文件并粘贴内容)。
+# ci/ 与 .github/workflows/ 两份保持内容一致: 前者可读可改, 后者真正生效。
+
+on:
+  push:
+    branches: [main, 'v*']
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 生成 .mix 并跑协议验证
+        run: bash ci/build-mix.sh
+
+      - name: 校验构建产物与仓库内容一致
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::构建产物与仓库里的版本不一致, 请执行 python3 tools/make_mix.py 后提交"
+            git --no-pager diff --stat
+            exit 1
+          fi
